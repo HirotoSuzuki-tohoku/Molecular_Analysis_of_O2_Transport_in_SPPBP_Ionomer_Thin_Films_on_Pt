@@ -1,0 +1,16 @@
+units           real
+atom_style      full
+bond_style      hybrid harmonic class2 morse
+angle_style     hybrid harmonic
+dihedral_style  hybrid harmonic
+improper_style  cvff
+pair_style      hybrid lj/cut/coul/long 10.0 spohr 10.0 morse 10.0 lj/cut/wca 10.0
+kspace_style    pppm 1.0e-4
+#    kspace_modify   slab 3.0
+#kspace_modify   gewald 0.0  # charge!=0
+neigh_modify    delay 0
+#pair_modify     mix arithmetic
+special_bonds lj/coul 0.0 0.0 0.0
+timestep        1.0
+boundary p p f 
+kspace_modify slab 3.0

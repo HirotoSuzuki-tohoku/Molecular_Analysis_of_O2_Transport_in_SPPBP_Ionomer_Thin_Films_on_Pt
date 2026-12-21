@@ -1,0 +1,229 @@
+
+include		"system.in.init"
+read_restart	restart/after_01_prerun_99all
+include		"system.in.settings"
+include		"system.in.00_output"
+reset_timestep	0
+
+shell		mkdir trajectory
+dump            traj all custom 5000 ./trajectory/traj_*.lammpstrj id mol type element x y z ix iy iz
+dump_modify     traj element O H O H C C C O S Pt O pad 10 sort id
+run		0
+
+
+## --------- Main runs ------------------------------------------------------------------------------- ##
+## Input variables
+variable	TK equal 300.0
+variable	TKhi equal 800.0
+variable	PATM equal 1.0
+variable	Tdamp equal 100.0*dt
+variable	Pdamp equal 1000.0*dt
+
+## Output
+variable	pxx equal pxx
+variable	pyy equal pyy
+variable	pzz equal pzz
+fix		PRESS all ave/time 10 1000 10000 v_pxx v_pyy v_pzz file pres.dat
+
+## Variables
+variable	zlo equal zlo
+variable	zhi equal zhi
+variable	lx equal lx
+variable	lz equal lz
+variable	lx0 equal ${lx}
+variable	lz0 equal ${lz}
+variable	walllopos equal -lx/${lx0}*${lz0}*0.5
+variable	wallhipos equal  lx/${lx0}*${lz0}*0.5
+
+variable	density equal density/(v_wallhipos-v_walllopos)*lz*0.167603331
+
+##-- Zero momentum -- -------------------------------------------------------------------------------- ##
+#fix		MOMENTUM all momentum 1000 linear 1 1 0
+
+## Phantom wall (top)
+fix		WALLHI nonwall wall/lj93 zhi v_wallhipos 0.01 6.0 11.0
+fix_modify	WALLHI energy yes virial yes
+
+## ----- Annealing with lj104 (bottom) and phantom (top) walls --------------------------------------- ##
+group		Oh type 1
+group		Ow type 3
+group		C  type 5
+group		CH type 6
+group		Cs type 7
+group		Os type 8
+group		S  type 9
+
+fix		WALLLO1 Oh wall/lj93 zlo v_walllopos 1.886903622 2.741649561 10.0 # ${ep1} 4.7sigma 10.0cutoff
+fix		WALLLO2 Ow wall/lj93 zlo v_walllopos 2.553471673 2.787731061 10.0
+fix		WALLLO3 C  wall/lj93 zlo v_walllopos 2.346418911 2.941480061 10.0
+fix		WALLLO4 CH wall/lj93 zlo v_walllopos 3.245642617 3.089236061 10.0
+fix		WALLLO5 Cs wall/lj93 zlo v_walllopos 2.346418911 2.941480061 10.0
+fix		WALLLO6 Os wall/lj93 zlo v_walllopos 1.864353492 2.721562061 10.0
+fix		WALLLO7 S  wall/lj93 zlo v_walllopos 4.735043603 3.000146061 10.0
+
+fix_modify	WALLLO1 energy yes virial yes
+fix_modify	WALLLO2 energy yes virial yes
+fix_modify	WALLLO3 energy yes virial yes
+fix_modify	WALLLO4 energy yes virial yes
+fix_modify	WALLLO5 energy yes virial yes
+fix_modify	WALLLO6 energy yes virial yes
+fix_modify	WALLLO7 energy yes virial yes
+
+variable	zero equal 0.0
+
+fix		ADAPT01 all adapt 0 pair lj/cut/coul/long epsilon 5*10 10 v_zero scale no reset yes
+fix		ADAPT11 all adapt 0 pair spohr a1 1*4 10 v_zero scale no reset yes
+fix		ADAPT21 all adapt 0 pair spohr a2 1*4 10 v_zero scale no reset yes
+fix		ADAPT31 all adapt 0 pair spohr a3 1*4 10 v_zero scale no reset yes
+
+variable	zlotmp equal ${zlo}-50.0
+variable	zhitmp equal ${zhi}+50.0
+change_box	all z final ${zlotmp} ${zhitmp} units box
+
+displace_atoms	wall move 0 0 $(zlo+10) units box
+
+fix		WALLPOS all ave/time 10000 1 10000 v_zlo v_zhi v_walllopos v_wallhipos v_lx v_density file wallpos.dat
+
+velocity	nonwall zero linear
+
+variable	i loop 20
+label		loop_anl
+fix		NVT nonwall nvt temp ${TKhi} ${TKhi} ${Tdamp}
+run		50000
+unfix		NVT
+fix		NPT nonwall npt temp ${TK} ${TK} ${Tdamp} &
+x ${PATM} ${PATM} ${Pdamp} y ${PATM} ${PATM} ${Pdamp} couple xy drag 1.0
+run		50000
+unfix		NPT
+next		i
+jump		system.in.02_run loop_anl
+
+displace_atoms	wall move 0 0 $(-zlo-10) units box
+
+variable	zlotmp equal ${walllopos}
+variable	zhitmp equal ${wallhipos}
+print		zlo=${zlotmp}
+print		zhi=${zhitmp}
+change_box	all z final ${zlotmp} ${zhitmp} units box
+write_restart	restart/after_02_run_01anneal
+
+## ---------- End of anneling -------------------------------------------------------------------------- ##
+
+variable	zlotmp equal ${zlo}-50.0
+variable	zhitmp equal ${zhi}+50.0
+change_box	all z final ${zlotmp} ${zhitmp} units box
+
+displace_atoms	wall move 0 0 $(zlo+10) units box
+
+fix		NPT nonwall npt temp ${TK} ${TK} ${Tdamp} &
+x ${PATM} ${PATM} ${Pdamp} y ${PATM} ${PATM} ${Pdamp} couple xy drag 1.0
+run		500000
+unfix		NPT
+
+fix		graxy all deform 1 x final -27.7398 27.7398 y final -26.42570772 26.42570772
+fix		NVT all nvt temp ${TK} ${TK} ${Tdamp}
+run		10000
+unfix		NVT
+unfix		graxy
+
+
+## -- Equilibration with a lj104/graphene wall (solid/gas interface on the top) ------------------------- ##
+variable	zlotmp equal ${walllopos}-20.0
+variable	zhitmp equal ${wallhipos}+40.0
+
+displace_atoms	wall move 0 0 $(-zlo-10) units box
+
+change_box	all z final ${zlotmp} ${zhitmp} units box
+#variable	walllopos equal zlo
+variable	wallhipos equal zhi
+
+displace_atoms	wall move 0 0 ${walllopos} units box
+displace_atoms	wall move 0 0 -2.773979903 units box
+
+unfix		ADAPT01
+unfix		ADAPT11
+unfix		ADAPT21
+unfix		ADAPT31
+
+fix		FREEZE wall setforce 0.0 0.0 0.0
+unfix		WALLLO1
+unfix		WALLLO2
+unfix		WALLLO3
+unfix		WALLLO4
+unfix		WALLLO5
+unfix		WALLLO6
+unfix		WALLLO7
+
+velocity	nonwall zero linear
+fix		NVT nonwall nvt temp ${TK} ${TK} ${Tdamp}
+run		0
+unfix		WALLPOS
+
+run		5000000  # slab/kyucyaku calculation
+#run		10000	  # slab/kyucyaku test
+unfix		NVT
+write_restart	restart/after_02_run_02nvt
+
+unfix		WALLHI # available when oxygen permeation occoured in run part
+fix		WALLHIREF all wall/reflect zhi EDGE
+
+## oxygen perm
+variable	zhidep equal zhi-2
+variable	zlodep equal zhi-20
+variable	zhieva equal zlo+15
+variable	zloeva equal zlo
+
+region		inserto2 block -25 25 -25 25 ${zlodep} ${zhidep}
+region		deleteo2 block INF INF INF INF ${zloeva} ${zhieva}
+molecule	o2mol o2.data
+
+#group		boxgas region inserto2
+group		ionomer type 1 2 3 4 5 6 7 8 9
+group		boxgas dynamic gas region inserto2 every 10
+variable	No2 equal count(boxgas)
+variable	No2all equal count(gas)
+fix		MOLEC all ave/time 10 10 100 v_No2 v_No2all file molecules.dat
+
+fix		DEPOSITE gas deposit 999999999 0 100 56896 id next region inserto2 mol o2mol near 10 vz -0.02 -0.01 units box
+fix		EVAPOR gas evaporate 100 100 deleteo2 49892 molecule yes
+fix		LANGEVIN gas langevin ${TK} ${TK} ${Tdamp} 4928459
+fix		NVE gas nve
+fix		NVT ionomer nvt temp ${TK} ${TK} ${Tdamp}
+#timestep	1  
+run		100000000  # oxygen permeation calculation
+#run		200000	   # oxygen permeation test
+
+write_restart	restart/after_02_run_03oxy
+
+## -- Evaporation of water ---------------------------------------------------------------------- ##
+#variable	zhieva equal zhi
+#variable	zloeva equal zhi-10.0
+#region		eva block INF INF INF INF ${zloeva} ${zhieva}
+#fix		EVAPOR nonwall evaporate 1000 300 eva 49892 molecule yes
+#fix		NVT nonwall nvt temp ${TK} ${TK} ${Tdamp}
+#run		10000000
+#unfix		EVAPOR
+#unfix		NVT
+#write_restart	restart/after_02_run_03eva
+
+unfix		PRESS
+unfix		WALLHIREF
+variable	TK delete
+variable	TKhi delete
+variable	PATM delete
+variable	Tdamp delete
+variable	Pdamp delete
+variable	zlo delete
+variable	zhi delete
+variable	wallhipos delete
+variable	walllopos delete
+variable	zhitmp delete
+variable	zlotmp delete
+variable	lx delete
+variable	lz delete
+variable	lx0 delete
+variable	lz0 delete
+variable	density delete
+
+write_restart	restart/after_02_run_99all
+clear

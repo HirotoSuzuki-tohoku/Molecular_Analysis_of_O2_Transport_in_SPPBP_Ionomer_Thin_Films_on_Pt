@@ -1,0 +1,5 @@
+thermo_style custom step etotal ke pe temp press density
+thermo 1000
+
+shell mkdir restart
+restart 10000 restart/uptodate restart/uptodate

@@ -1,0 +1,268 @@
+
+## -- Initial minimization --------------------------------------------------------------------------- ##
+## To avoid explosions, in general, it's always a good idea to minimize the system at first.
+
+shell		mkdir trajectory_nph
+dump            traj all custom 5000 ./trajectory_nph/traj_*.lammpstrj id mol type element x y z ix iy iz
+dump_modify     traj element O H O H C C C O S Pt O pad 10 sort id
+run		0
+
+fix		FREEZE wall setforce 0.0 0.0 0.0
+min_style	hftn
+minimize	1.0e-4 1.0e-6 100 1000
+unfix		FREEZE
+reset_timestep	0
+write_restart	restart/after_01_prerun_01min
+
+velocity	nonwall create 300.0 4928459
+
+##-- Input variables ------------------------------------------------------------------------------- ##
+
+variable	TK equal 300.0
+variable	TKhi equal 500.0
+variable	PATM equal 1.0
+variable	PATMhi equal 200.0 
+variable	Tdamp equal 100.0*dt
+variable	Pdamp equal 1000.0*dt
+
+## -- Zero momentum ------------------------------------------------------------------------------- ##
+fix		MOMENTUM nonwall momentum 1000 linear 1 1 0
+
+## -- Phantom (repulsive) walls ------------------------------------------------------------------- ##
+variable	lx equal lx
+variable	ly equal ly
+variable	lz equal lz
+variable	zlo equal zlo
+variable	zhi equal zhi
+variable	lx0 equal ${lx}
+variable	ly0 equal ${ly}
+variable	lz0 equal ${lz}
+variable	walllopos equal -lx/${lx0}*${lz0}*0.5
+variable	wallhipos equal  lx/${lx0}*${lz0}*0.5
+variable	density equal density/(v_wallhipos-v_walllopos)*lz*0.167603331
+
+#fix		WALLLO nonwall wall/lj93 zlo v_walllopos 0.01 6.0 11.0
+fix		WALLHI nonwall wall/lj93 zhi v_wallhipos 0.01 6.0 11.0
+#fix_modify	WALLLO energy yes virial yes
+fix_modify	WALLHI energy yes virial yes
+
+## -- Graphene wall (ignoring) -------------------------------------------------------------------- ##
+## Assuming wall type "i" (44-54) is always larger than other atom types "j" (i > j)
+variable	zero equal 0.0
+
+fix   		ADAPT01 all adapt 0 pair lj/cut/coul/long epsilon 5*10 10 v_zero scale no reset yes
+fix  		ADAPT11 all adapt 0 pair spohr a1 1*4 10 v_zero scale no reset yes
+fix		ADAPT21 all adapt 0 pair spohr a2 1*4 10 v_zero scale no reset yes
+fix		ADAPT31 all adapt 0 pair spohr a3 1*4 10 v_zero scale no reset yes
+displace_atoms	wall move 0 0 $(zlo+5) units box
+
+fix		FREEZE wall setforce 0.0 0.0 0.0
+
+## -- Annealing with lj93 (bottom) and phantom (top) walls  -------------------------------------- ##
+## lj104 wall (bottom)
+## Convert lj126 parameters to lj104 parameters:
+## sigma104 = sigma126 = 0.47 nm
+## eps104 = eps126*rho*sigma^2
+## number density (Graphene2731): rho = 0.0416333347171175 (1/angstrom^2)
+#include	"./Forcefield/system.in.wall_C2" ## 104.86 deg
+#include	"./Forcefield/system.in.wall_C3" ## 89.78 deg define ${ep1}
+group		Oh type 1
+group  		Ow type 3
+group		C  type 5
+group		CH type 6
+group		Cs type 7
+group		Os type 8
+group		S  type 9
+
+fix		WALLLO1 Oh wall/lj93 zlo v_walllopos 1.886903622 2.741649561 10.0 # ${ep1}4.7sigma 10.0cutoff
+fix		WALLLO2 Ow wall/lj93 zlo v_walllopos 2.553471673 2.787731061 10.0
+fix		WALLLO3 C   wall/lj93 zlo v_walllopos 2.346418911 2.941480061 10.0
+fix		WALLLO4 CH wall/lj93 zlo v_walllopos 3.245642617 3.089236061 10.0
+fix		WALLLO5 Cs wall/lj93 zlo v_walllopos 2.346418911 2.941480061 10.0
+fix		WALLLO6 Os wall/lj93 zlo v_walllopos 1.864353492 2.721562061 10.0
+fix		WALLLO7 S   wall/lj93 zlo v_walllopos 4.735043603 3.000146061 10.0
+
+fix_modify	WALLLO1 energy yes virial yes
+fix_modify	WALLLO2 energy yes virial yes
+fix_modify	WALLLO3 energy yes virial yes
+fix_modify	WALLLO4 energy yes virial yes
+fix_modify	WALLLO5 energy yes virial yes
+fix_modify	WALLLO6 energy yes virial yes
+fix_modify	WALLLO7 energy yes virial yes
+
+#fix		WALLPOSKI all ave/time 1000 1 1000 v_zlo v_zhi v_walllopos v_wallhipos v_lx #v_density file wallpos_prerun_nph.dat
+
+fix		LANGEVIN nonwall langevin ${TKhi} ${TKhi} ${Tdamp} 4928459
+fix		NPH nonwall nph x ${PATMhi} ${PATMhi} ${Pdamp} y ${PATMhi} ${PATMhi} ${Pdamp} couple xy drag 2.0 nreset 100 
+## For all-atom
+timestep	0.05  # safer to use a small timestep initially
+run		50000
+timestep	0.1  # safer to use a small timestep initially
+run		50000
+timestep	0.2
+run		55000
+timestep	0.5
+run		60000
+timestep	1.0
+run		65000
+
+unfix		LANGEVIN
+unfix		NPH
+
+#fix		1 nonwall nvt temp 1.0 300.0 100.0
+#run		10000
+#unfix		1
+
+#unfix		WALLPOSKI
+
+reset_timestep	0
+
+timestep	1.0
+
+undump		traj
+shell		mkdir trajectory_def
+dump            traj all custom 5000 ./trajectory_def/traj_*.lammpstrj id mol type element x y z ix iy iz
+dump_modify     traj element O H O H C C C O S Pt O pad 10 sort id
+run		0
+
+fix		WALLPOS all ave/time 1000 1 1000 v_zlo v_zhi v_walllopos v_wallhipos v_lx v_density file wallpos_prerun.dat
+
+variable	ncomp equal 500000 #steps for compress
+variable	denst equal 1.5 #target density
+
+variable	rate equal (${density}/${denst})^0.33333333333333 #o(density/v_denst) 202107
+print		v_rate=${rate}
+print		v_density=${density} #202107add
+print		v_denst=${denst} #202107add
+
+variable	vdx equal ${lx}*(v_rate-1)/v_ncomp/dt #o${lx0} 202107
+variable	vdy equal ${ly}*(v_rate-1)/v_ncomp/dt #o${ly0} 202107
+#variable	dz equal 0.5*${lz0}*(1-v_rate)/v_ncomp #202107del
+#variable	wallhipos equal zhi-step*${dz} #202107del
+#variable	walllopos equal zlo+step*${dz} #202107del
+
+print		v_vdx=${vdx}
+print		v_vdy=${vdy}
+#print		v_dz=${dz} #202107del
+
+fix		compxy all deform 1 x vel ${vdx} y vel ${vdy}
+
+fix		1 all nvt temp ${TKhi} ${TKhi} ${Tdamp}
+run		${ncomp}
+unfix		1
+unfix		compxy
+
+variable	zhitmp equal ${wallhipos}+100.0
+variable	zlotmp equal ${walllopos}-100.0
+
+print		zhi=${zhitmp}
+print		zlo=${zlotmp}
+
+unfix		FREEZE
+
+displace_atoms	wall move 0 0 $(-zlo-5) units box
+
+change_box	all z final ${zlotmp} ${zhitmp} units box
+#variable	wallhipos equal  lx/${lx0}*${lz0}*0.5 #202107del
+#variable	walllopos equal -lx/${lx0}*${lz0}*0.5 #202107del
+
+displace_atoms	wall move 0 0 $(zlo+10) units box
+
+write_restart	restart/slab_after_compress
+
+## -- Compression of the system (NPT) ----------------------------------------------------------- ##
+## Originally, the simulation box was unrealistically large.
+## Thus, you should run the simulation under NPT conditions to 
+## allow the simulation box to contract to it's natural size.
+## I often use Langevin dynamics initially at high prressures, high temperatures,
+## and small timesteps to relax the system. It seems more stable than Nose-Hoover.
+
+
+#shell		mkdir trajectory
+#dump		traj all custom 1000 ./trajectory/traj_*.lammpstrj id mol type x y z ix iy iz
+#dump_modify	traj pad 10
+#run		0
+
+## Now continue the simulation using a Nose-Hoover Thermostat/Barostat with a typical timestep.
+#velocity nonwall zero linear   ## eliminate drift due to non-zero total momentum
+## (fix 1 all momentum 1000 linear 1 1 1 # also works)
+
+fix		FREEZE wall setforce 0.0 0.0 0.0
+
+fix		NVT all nvt temp ${TKhi} ${TKhi} ${Tdamp} 
+run		100000
+unfix		NVT  
+
+## First cool the system. (Do this at high pressure to avoid bubble formation.)
+fix		NVT nonwall nvt temp ${TKhi} ${TK} ${Tdamp} 
+run		100000
+unfix		NVT
+## Then, decrease slowly the pressure to 1 bar.
+fix		NPT nonwall npt temp ${TK} ${TK} ${Tdamp} &
+x ${PATM} ${PATM} ${Pdamp} y ${PATM} ${PATM} ${Pdamp} couple xy drag 2.0 nreset 1000
+run		100000
+unfix		NPT
+
+undump		traj
+
+displace_atoms	wall move 0 0 $(-zlo-10) units box
+
+variable	zlotmp equal ${walllopos}
+variable	zhitmp equal ${wallhipos}
+print		zlo=${zlotmp}
+print		zhi=${zhitmp}
+change_box	all z final ${zlotmp} ${zhitmp} units box
+write_restart	restart/after_01_prerun_02compress
+############################################################################
+
+## -- Equilibration with phantom (repulsive) walls ------------------------------------------------- ##
+unfix		ADAPT01
+unfix		ADAPT11
+unfix		ADAPT21
+unfix		ADAPT31
+#variable	zlotmp equal ${zlo}-10.0
+#variable	zhitmp equal ${zhi}+10.0
+#change_box	all z final ${zlotmp} ${zhitmp} units box
+#velocity	nonwall zero linear
+#fix		fxnpt nonwall npt temp ${TK} ${TK} ${Tdamp} &
+#x ${PATM} ${PATM} ${Pdamp} y ${PATM} ${PATM} ${Pdamp} couple xy drag 1.0
+#run		1000000
+#unfix		fxnpt
+#variable	zlotmp equal ${walllopos}
+#variable	zhitmp equal ${wallhipos}
+#print		zlo=${zlotmp}
+#print		zhi=${zhitmp}
+#change_box	all z final ${zlotmp} ${zhitmp} units box
+#write_restart	restart/after_01_prerun_03equil
+
+unfix		WALLPOS
+#unfix		WALLLO
+unfix		WALLLO1
+unfix		WALLLO2
+unfix		WALLLO3
+unfix		WALLLO4
+unfix		WALLLO5
+unfix		WALLLO6
+unfix		WALLLO7
+unfix		WALLHI
+unfix		FREEZE
+variable	TK delete
+variable	TKhi delete
+variable	PATM delete
+variable	PATMhi delete
+variable	Tdamp delete
+variable	Pdamp delete
+variable	lx delete
+variable	lz delete
+variable	zlo delete
+variable	zhi delete
+variable	lx0 delete
+variable	lz0 delete
+variable	wallhipos delete
+variable	walllopos delete
+variable	zhitmp delete
+variable	zlotmp delete
+
+write_restart	restart/after_01_prerun_99all
+clear
+
