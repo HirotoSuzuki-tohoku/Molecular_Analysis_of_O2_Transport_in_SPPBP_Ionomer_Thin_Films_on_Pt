@@ -1,0 +1,193 @@
+pair_coeff  1  1  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  2  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  3  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  4  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  5   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  6  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  7  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  8  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  2  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  3  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  4  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  5   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  6  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  7  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  8  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  3  3  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  3  4  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  3  5   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  3  6  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  3  7  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  3  8  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  3  9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  4  4  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  4  5   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  4  6  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  4  7  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  4  8  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  4  9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  5   5   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  5   6  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  5   7  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  5   8  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  5   9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  5   10  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  6  6  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  6  7  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  6  8  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  6  9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  6  10  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  7  7  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  7  8  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  7  9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  7  10  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  8  8  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  8  9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  8  10  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  9   9   spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  9   10  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  10  10  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  2  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  3  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  4  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  5   11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  6  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  7  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  8  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  9   11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  10  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  11  11  spohr   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+pair_coeff  1  1  lj/cut/coul/long   0.0937978    3.073329
+pair_coeff  1  2  lj/cut/coul/long   0.0          1.982114
+pair_coeff  1  3  lj/cut/coul/long   0.120741671  3.1194105
+pair_coeff  1  4  lj/cut/coul/long   0            1.982114
+pair_coeff  1  5   lj/cut/coul/long   0.094446656  3.2731595
+pair_coeff  1  6  lj/cut/coul/long   0.112778463  3.4209155
+pair_coeff  1  7  lj/cut/coul/long   0.094446656  3.2731595
+pair_coeff  1  8  lj/cut/coul/long   0.094744126  3.0532415
+pair_coeff  1  9   lj/cut/coul/long   0.179628626  3.3318255
+#pair_coeff	@atom:Oh  @atom:Pt  lj/cut/coul/long   0.0          2.0366645
+pair_coeff  2  2  lj/cut/coul/long   0.0          0.890899
+pair_coeff  2  3  lj/cut/coul/long   0.0          2.0281955
+pair_coeff  2  4  lj/cut/coul/long   0.0          0.890899
+pair_coeff  2  5   lj/cut/coul/long   0.0          2.1819445
+pair_coeff  2  6  lj/cut/coul/long   0.0          2.3297005
+pair_coeff  2  7  lj/cut/coul/long   0.0          2.1819445
+pair_coeff  2  8  lj/cut/coul/long   0.0          1.9620265
+pair_coeff  2  9   lj/cut/coul/long   0.0          2.2406105
+#pair_coeff	@atom:Hh  @atom:Pt  lj/cut/coul/long   0.0          0.9454495
+pair_coeff  3  3  lj/cut/coul/long   0.1554253    3.165492
+pair_coeff  3  4  lj/cut/coul/long   0.0          2.0281955
+pair_coeff  3  5   lj/cut/coul/long   0.121576914  3.319241
+pair_coeff  3  6  lj/cut/coul/long   0.145174621  3.466997
+pair_coeff  3  7  lj/cut/coul/long   0.121576914  3.319241
+pair_coeff  3  8  lj/cut/coul/long   0.121959834  3.099323
+pair_coeff  3  9   lj/cut/coul/long   0.231227817  3.377907
+#pair_coeff	@atom:Ow  @atom:Pt  lj/cut/coul/long   0.0          2.082746
+pair_coeff  4  4  lj/cut/coul/long   0.0          0.890899
+pair_coeff  4  5   lj/cut/coul/long   0.0          2.1819445
+pair_coeff  4  6  lj/cut/coul/long   0.0          2.3297005
+pair_coeff  4  7  lj/cut/coul/long   0.0          2.1819445
+pair_coeff  4  8  lj/cut/coul/long   0.0          1.9620265
+pair_coeff  4  9   lj/cut/coul/long   0.0          2.2406105
+#pair_coeff	@atom:Hw  @atom:Pt  lj/cut/coul/long   0.0          0.9454495
+pair_coeff  5   5   lj/cut/coul/long   0.0951       3.47299
+pair_coeff  5   6  lj/cut/coul/long   0.113558619  3.620746
+pair_coeff  5   7  lj/cut/coul/long   0.0951       3.47299
+pair_coeff  5   8  lj/cut/coul/long   0.095399528  3.253072
+pair_coeff  5   9   lj/cut/coul/long   0.180871225  3.531656
+pair_coeff  5   10  lj/cut/coul/long   0.664422274  2.94148 #C-Pt
+pair_coeff  6  6  lj/cut/coul/long   0.1356       3.768502
+pair_coeff  6  7  lj/cut/coul/long   0.113558619  3.620746
+pair_coeff  6  8  lj/cut/coul/long   0.113916285  3.400828
+pair_coeff  6  9   lj/cut/coul/long   0.215977777  3.679412
+pair_coeff  6  10  lj/cut/coul/long   0.793384606  3.089236 #CH-Pt
+pair_coeff  7  7  lj/cut/coul/long   0.0951       3.47299
+pair_coeff  7  8  lj/cut/coul/long   0.095399528  3.253072
+pair_coeff  7  9   lj/cut/coul/long   0.180871225  3.531656
+pair_coeff  7  10  lj/cut/coul/long   0.664422274  2.94148 #Cs-Pt
+pair_coeff  8  8  lj/cut/coul/long   0.0957       3.033154
+pair_coeff  8  9   lj/cut/coul/long   0.181440899  3.311738
+pair_coeff	8  10  lj/cut/coul/long   0.666514948  2.721562 #Os-Pt
+pair_coeff  9   9   lj/cut/coul/long   0.344        3.590322
+pair_coeff  9   10  lj/cut/coul/long   1.26366846   3.000146 #S-Pt
+pair_coeff  10  10  lj/cut/coul/long   0.0          1.0
+pair_coeff  1  10 spohr 316298.3929  311824.8999  166920887.7  1.3061  1.2999  5.3568  0.5208 # Oh-Pt 20220120mod
+pair_coeff  2  10 spohr    24.66475       0.0           0.0    1.2777  0.0     0.0     0.0    # Hh-Pt
+pair_coeff  3  10 spohr 27263.28298  27149.57815  14393032.98  1.1004  1.0966  5.3568  0.5208 # Ow-Pt
+pair_coeff  4  10 spohr    24.66475       0.0           0.0    1.2777  0.0     0.0     0.0    # Hw-Pt
+#pair_coeff  @atom:Os  @atom:Pt spohr 23852.104    23752.626  12592178.53    1.093   1.089   5.319   0.420  # Os-Pt
+pair_coeff  1  11  lj/cut/coul/long  0.090639879  3.0306645
+pair_coeff  2  11 morse  0.12583714102  2.0502  2.7251  # Hh-O2
+pair_coeff  3  11  lj/cut/coul/long  0.116676622  3.076746
+pair_coeff  4  11 morse  0.12583714102  2.0502  2.7251  # Hw-O2
+pair_coeff  5   11  lj/cut/coul/long  0.091266889  3.230495
+pair_coeff  6  11  lj/cut/coul/long  0.108981513  3.378251
+pair_coeff  7  11  lj/cut/coul/long  0.091266889  3.230495
+pair_coeff  8  11  lj/cut/coul/long  0.091554345  3.010577
+pair_coeff  9   11  lj/cut/coul/long  0.17358101  3.289161
+pair_coeff  11  11  lj/cut/coul/long  0.01  2.988
+pair_coeff  10  11  lj/cut/wca  0.637641998  2.698985
+bond_coeff 1 class2 0.995000  607.193537  -1388.651620  1852.576982 # Oh-Hh
+bond_coeff 2 class2 0.995000  607.193537  -1388.651620  1852.576982 # Ow-Hw
+bond_coeff 3   harmonic  525.000000  1.390000 # C-C
+bond_coeff 4  harmonic  525.000000  1.390000 # C-CH
+bond_coeff 5  harmonic  525.000000  1.390000 # C-Cs
+bond_coeff 6 harmonic  525.000000  1.390000 # CH-CH
+bond_coeff 7 harmonic  525.000000  1.390000 # CH-Cs
+bond_coeff 8  harmonic  350.000000  1.730000 # Cs-S
+bond_coeff 9  harmonic  350.000000  1.480000 # Os-S
+bond_coeff 10 morse     119.4651  2.968  1.200 # O2-O2
+angle_coeff 1 harmonic   37.950000  112.500000 # Hh-Oh-Hh
+angle_coeff 2 harmonic   37.950000  112.500000 # Hw-Ow-Hw
+angle_coeff 3   harmonic   50.000000  120.000000 # C-C-CH
+angle_coeff 4   harmonic   50.000000  120.000000 # C-C-Cs
+angle_coeff 5   harmonic   50.000000  120.000000 # C-CH-C
+angle_coeff 6  harmonic   50.000000  120.000000 # C-CH-CH
+angle_coeff 7  harmonic   50.000000  120.000000 # C-CH-Cs
+angle_coeff 8  harmonic   50.000000  120.000000 # C-Cs-CH
+angle_coeff 9 harmonic   50.000000  120.000000 # CH-CH-CH
+angle_coeff 10 harmonic   50.000000  120.000000 # CH-CH-Cs
+angle_coeff 11  harmonic   50.000000  120.000000 # CH-C-CH
+angle_coeff 12  harmonic   50.000000  120.000000 # CH-C-Cs
+angle_coeff 13   harmonic   50.000000  120.000000 # C-Cs-S
+angle_coeff 14 harmonic   50.000000  120.000000 # CH-Cs-CH
+angle_coeff 15  harmonic   50.000000  120.000000 # CH-Cs-S
+angle_coeff 16  harmonic  175.000000  109.471000 # Cs-S-Os
+angle_coeff 17  harmonic  175.000000  115.500000 # Os-S-Os
+dihedral_coeff 1   harmonic  5.000000  1  4 # CH-C-C-CH
+dihedral_coeff 2   harmonic  5.000000  1  4 # CH-C-C-Cs
+dihedral_coeff 3    harmonic 12.500000 -1  2 # C-C-CH-C
+dihedral_coeff 4   harmonic 12.500000 -1  2 # C-C-CH-CH
+dihedral_coeff 5   harmonic 12.500000 -1  2 # C-C-CH-Cs
+dihedral_coeff 6   harmonic 12.500000 -1  2 # CH-C-CH-C
+dihedral_coeff 7  harmonic 12.500000 -1  2 # CH-C-CH-CH
+dihedral_coeff 8  harmonic 12.500000 -1  2 # CH-C-CH-Cs
+dihedral_coeff 9  harmonic 12.500000 -1  2 # Cs-C-CH-CH
+dihedral_coeff 10    harmonic 12.500000 -1  2 # C-C-Cs-S
+dihedral_coeff 11   harmonic 12.500000 -1  2 # C-C-Cs-CH
+dihedral_coeff 12  harmonic 12.500000 -1  2 # CH-C-Cs-CH
+dihedral_coeff 13   harmonic 12.500000 -1  2 # CH-C-Cs-S
+dihedral_coeff 14   harmonic 12.500000 -1  2 # C-CH-CH-C
+dihedral_coeff 15  harmonic 12.500000 -1  2 # C-CH-CH-CH
+dihedral_coeff 16 harmonic 12.500000 -1  2 # CH-CH-CH-CH
+dihedral_coeff 17 harmonic 12.500000 -1  2 # CH-CH-CH-Cs
+dihedral_coeff 18   harmonic 12.500000 -1  2 # C-CH-Cs-C
+dihedral_coeff 19  harmonic 12.500000 -1  2 # C-CH-Cs-CH
+dihedral_coeff 20 harmonic 12.500000 -1  2 # CH-CH-Cs-CH
+dihedral_coeff 21  harmonic 12.500000 -1  2 # CH-CH-Cs-C #
+dihedral_coeff 22  harmonic 12.500000 -1  2 # CH-CH-Cs-S
+dihedral_coeff 23   harmonic 12.500000 -1  2 # C-CH-Cs-S
+dihedral_coeff 24   harmonic  1.000000  1  3 # C-Cs-S-Os
+dihedral_coeff 25  harmonic  1.000000  1  3 # CH-Cs-S-Os
+improper_coeff 1   40.000000 -1  2 # C-C-Cs-CH
+improper_coeff 2   40.000000 -1  2 # C-C-CH-CH
+improper_coeff 3   40.000000 -1  2 # Cs-C-CH-S
+# ----- Intra exclusion for walls -----
+group wall type 10
+group gas type 11
+group nonwall subtract all wall
+neigh_modify exclude molecule/intra wall

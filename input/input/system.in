@@ -1,0 +1,33 @@
+
+# ----------------- Init Section -----------------
+
+include "system.in.init"
+
+
+# ----------------- Atom Definition Section -----------------
+
+read_data "system.data"
+
+# ----------------- Settings Section -----------------
+
+include "system.in.settings"
+
+
+# ----------------- 00_Output Section -----------------
+
+include "system.in.00_output"
+
+# ----------------- 01_Prerun Section -----------------
+
+include "system.in.01_prerun"
+
+# ----------------- 02_Run Section -----------------
+
+include "system.in.02_run"
+
+## NOTE: To restart simulations, comment out all the include in system.in
+## and replace 'read_restart restart/xxx' in the system.in.00_xxx that you want continue with the new restart file.
+## (e.g., replace "read_restart restart/after_01_prerun_00all" with "read_restart restart/uptodate" in 'system.in.02_run')
+## If you use the restart file of 'uptodate', you have to modify the number of steps 
+## for the current "run" to have the consistent total time steps before/after the restart.
+
